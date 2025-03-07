@@ -860,7 +860,7 @@ def main():
         print("No pre-trained model found. Training a new model...")
         recognizer.load_and_preprocess_data()
         recognizer.build_model()
-        recognizer.train_model(epochs=10)
+        recognizer.train_model(epochs=15)
     
     # Create and run the GUI application
     app = DigitRecognizerApp(recognizer)
