@@ -170,7 +170,7 @@ class DigitRecognizer:
             img = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         
         # Apply thresholding to get black digits on white background
-        _, img = cv2.threshold(img, 127, 255, cv2.THRESH_BINARY_INV)
+        _, img = cv2.threshold(img, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
         
         # Resize to 28x28 pixels
         img = cv2.resize(img, (28, 28))
@@ -860,7 +860,7 @@ def main():
         print("No pre-trained model found. Training a new model...")
         recognizer.load_and_preprocess_data()
         recognizer.build_model()
-        recognizer.train_model(epochs=15)
+        recognizer.train_model(epochs=30)
     
     # Create and run the GUI application
     app = DigitRecognizerApp(recognizer)
